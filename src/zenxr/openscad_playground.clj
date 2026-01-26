@@ -5,6 +5,8 @@
     [scad-clj.scad  :as s]))
 
 
+;; === PARAMS START ===
+;; Socket size to actual diameters, include ~1mm for tolerances
 (def sockets
   [{:name 17 :diameter 24.9}
    {:name 16 :diameter 23}
@@ -16,6 +18,31 @@
    {:name 10 :diameter 17.82}])
 
 
+;; parameters for socket and tray dimenions
+(def socket-padding 3)
+(def tray-height 25)
+(def resolution 60)
+
+
+;; parameters for the ratchet-end square drive nub
+(def holder-cube-width 8.75)
+(def holder-cube-length 8.75)
+(def holder-cube-height 12)
+(def holder-cyl-height 23)
+(def holder-cyl-diameter 4.85)
+
+
+;; set false to align large-to-small in a single line
+;; true for staggered like: 17 16 15 14
+;;                           10 11 12 13
+(def holder-staggered? false)
+
+
+;; === PARAMS END ===
+
+
+(def socket-height 50) ; should never need to tamper with this one
+
 (defn sort-zigzag-by
   [k coll]
   (let [s (sort-by k coll)]
@@ -23,20 +50,6 @@
           (mapcat vector
                   (reverse s)
                   s))))
-
-
-(def socket-height 50)
-(def socket-padding 3)
-(def tray-height 30)
-
-
-;; 3/8 socket holder dimenions
-(def holder-cube-width 8.75)
-(def holder-cube-length 8.75)
-(def holder-cube-height 12)
-(def holder-cyl-height 23)
-(def holder-cyl-diameter 4.85)
-(def holder-staggered? true)
 
 
 (defn place-sockets
@@ -79,14 +92,14 @@
 
 (defn assoc-cavity
   []
-  (map (fn [m] (assoc m :cavity (m/cylinder (/ (:diameter m) 2) socket-height))) assoc-placement))
+  (map (fn [m] (assoc m :cavity (m/with-fn resolution (m/cylinder (/ (:diameter m) 2) socket-height)))) assoc-placement))
 
 
 (defn socket-holder
   []
   (m/union (->> (m/cube holder-cube-width holder-cube-length holder-cube-height)
                 (m/translate [0 0 (/ holder-cube-height 2)]))
-           (->> (m/cylinder (/ holder-cyl-diameter 2) holder-cyl-height)
+           (->> (m/with-fn resolution (m/cylinder (/ holder-cyl-diameter 2) holder-cyl-height))
                 (m/translate [0 0 (+ holder-cube-height (/ holder-cyl-height))]))))
 
 
@@ -100,19 +113,20 @@
     (m/rotate (m/deg->rad 180) [0 1 0])
     (m/rotate (m/deg->rad 180) [0 0 1])
     (m/translate [(/ diameter 2) (/ socket-padding 2) 0])
-    (m/extrude-rotate)))
+    (m/extrude-rotate)
+    (m/with-fn resolution)))
 
 
 (def model
   (let [skts (assoc-cavity)]
-    (binding [m/*fn* 60]
+    (binding [m/*fn* resolution]
       (m/union
         (m/difference
           ;; 1: the box itself
           (m/difference
             (m/minkowski
               (m/intersection
-                (m/translate [0 0 (/ (- tray-height 2) 2)] (m/cube 400 400 (- tray-height 2)))
+                (m/translate [0 0 (/ (- tray-height 2) 2)] (m/cube 800 800 (- tray-height 2)))
                 (m/translate [0 0 -5]
                              (m/minkowski
                                (m/minkowski
@@ -122,12 +136,13 @@
               (m/sphere 2))
             (m/translate [0 0 -50] (m/cube 400 400 100)))
           ;; 2: with the socket holders removed
-          (map (fn [m] (m/translate [0 0 (+ 2.8 (/ socket-padding 2))] (m/translate (:placement m) (:cavity m)))) skts)
+          (map (fn [m] (m/translate [0 0 (+ 1.8 (/ socket-padding 2))] (m/translate (:placement m) (:cavity m)))) skts)
           ;; 3: and filets cut around holders
-          (map (fn [m] (m/translate [0 0 (+ 2.8 (/ socket-padding 4))] (m/translate (:placement m) (socket-filet (:diameter m))))) skts))
+          (map (fn [m] (m/translate [0 0 (- tray-height (/ socket-padding 2) -0.1)] (m/translate (concat (take 2 (:placement m)) [0]) (socket-filet (:diameter m))))) skts))
+        ;; 4: and socket holders added into the cavities
         (map (fn [m]
                (m/translate
-                 [0 0 (+ (/ socket-height -2) 3)]
+                 [0 0 (+ (/ socket-height -2) (+ 1.8 -0.1))]
                  (m/translate (:placement m) (socket-holder))))
              skts)))))
 
