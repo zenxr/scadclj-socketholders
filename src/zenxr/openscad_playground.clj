@@ -8,16 +8,16 @@
 ;; === PARAMS START ===
 ;; Socket size to actual diameters, include ~1mm for tolerances
 (def sockets
-  [{:name 19 :diameter 26.8}
-  {:name 18 :diameter 25.8}
-  {:name 17 :diameter 25}
-   {:name 16 :diameter 22.8}
-   {:name 15 :diameter 22.8}
-   {:name 14 :diameter 20.8}
-   {:name 13 :diameter 18.9}
-   {:name 12 :diameter 17.9}
-   {:name 11 :diameter 17.9}
-   {:name 10 :diameter 17.9}])
+  [{:name "3/4" :diameter 26.8}
+  {:name "11/16" :diameter 25}
+  {:name "5/8" :diameter 22.9}
+   {:name "9/16" :diameter 20.9}
+   {:name "1/2" :diameter 18.9}
+   {:name "7/16" :diameter 17.9}
+   {:name "3/8" :diameter 17.9}
+   {:name "5/16" :diameter 17.9}
+   {:name "1/4" :diameter 17.9}
+   ])
 
 ;; parameters for socket and tray dimenions
 (def socket-padding 3)
@@ -28,9 +28,9 @@
 ;; parameters for the ratchet-end square drive nub
 (def holder-cube-width 8.75)
 (def holder-cube-length 8.75)
-(def holder-cube-height 12)
-(def holder-cyl-height 8)
-(def holder-cyl-diameter 4.85)
+(def holder-cube-height 11)
+(def holder-cyl-height 11)
+(def holder-cyl-diameter 4)
 
 
 ;; set false to align large-to-small in a single line
