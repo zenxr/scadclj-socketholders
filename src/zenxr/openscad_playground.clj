@@ -8,19 +8,20 @@
 ;; === PARAMS START ===
 ;; Socket size to actual diameters, include ~1mm for tolerances
 (def sockets
-  [{:name 17 :diameter 24.9}
-   {:name 16 :diameter 23}
-   {:name 15 :diameter 22.9}
-   {:name 14 :diameter 20.85}
-   {:name 13 :diameter 18.85}
-   {:name 12 :diameter 17.82}
-   {:name 11 :diameter 17.82}
-   {:name 10 :diameter 17.82}])
-
+  [{:name 19 :diameter 26.8}
+  {:name 18 :diameter 25.8}
+  {:name 17 :diameter 25}
+   {:name 16 :diameter 22.8}
+   {:name 15 :diameter 22.8}
+   {:name 14 :diameter 20.8}
+   {:name 13 :diameter 18.9}
+   {:name 12 :diameter 17.9}
+   {:name 11 :diameter 17.9}
+   {:name 10 :diameter 17.9}])
 
 ;; parameters for socket and tray dimenions
 (def socket-padding 3)
-(def tray-height 25)
+(def tray-height 17.5)
 (def resolution 60)
 
 
@@ -28,14 +29,14 @@
 (def holder-cube-width 8.75)
 (def holder-cube-length 8.75)
 (def holder-cube-height 12)
-(def holder-cyl-height 23)
+(def holder-cyl-height 8)
 (def holder-cyl-diameter 4.85)
 
 
 ;; set false to align large-to-small in a single line
 ;; true for staggered like: 17 16 15 14
 ;;                           10 11 12 13
-(def holder-staggered? false)
+(def holder-staggered? true)
 
 
 ;; === PARAMS END ===
