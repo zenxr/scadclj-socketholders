@@ -36,6 +36,11 @@
 (def holder-staggered? true)
 
 
+;; Don't reorder sockets. Particularly handy for custom layouts. Note that even when staggered in this mode sockets
+;; should be ordered left to right (no consideration for "rows")
+(def sort? false)
+
+
 ;; === PARAMS END ===
 
 
@@ -80,9 +85,9 @@
 
 (def assoc-placement
   (let [skts (cond->> sockets
-               true (sort-by :diameter)
-               true reverse
-               holder-staggered? (sort-zigzag-by :diameter)
+               sort? (sort-by :diameter)
+               sort? reverse
+               (and sort? holder-staggered?) (sort-zigzag-by :diameter)
                true place-sockets
                holder-staggered? place-staggered)]
     skts))
