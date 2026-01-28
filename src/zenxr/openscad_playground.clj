@@ -8,32 +8,25 @@
 ;; === PARAMS START ===
 ;; Socket size to actual diameters, include ~1mm for tolerances
 (def sockets
-  [{:name "5/8t" :diameter 23}
-   {:name "5/16s", :diameter 17.9}
-   {:name "9/16t" :diameter 20.9}
-   {:name "3/8s", :diameter 17.9}
-   {:name "1/2t" :diameter 18.9}
-   {:name "7/16s", :diameter 17.9}
-   {:name "7/16t" :diameter 17.9}
-   {:name "1/2s", :diameter 18.9}
-   {:name "3/8t" :diameter 17.9}
-   {:name "9/16s", :diameter 20.9}
-   {:name "5/16t" :diameter 17.9}
-   {:name "5/8s", :diameter 23}])
+  [{:name "3/4t" :diameter 27}
+   {:name "11/16t" :diameter 25}
+   {:name "5/8t" :diameter 23}
+   {:name "9/16t" :diameter 23.1}
+   {:name "1/2t" :diameter 23}])
 
 
 ;; parameters for socket and tray dimenions
-(def socket-padding 2)
-(def tray-height 14.6)
+(def socket-padding 3)
+(def tray-height 35)
 (def resolution 60)
 
 
 ;; parameters for the ratchet-end square drive nub
-(def holder-cube-width 6)
-(def holder-cube-length 6)
-(def holder-cube-height 9)
-(def holder-cyl-height 0)
-(def holder-cyl-diameter 0)
+(def holder-cube-width 12.5)
+(def holder-cube-length 12.5)
+(def holder-cube-height 14)
+(def holder-cyl-height 23)
+(def holder-cyl-diameter 6)
 
 
 ;; set false to align large-to-small in a single line
@@ -44,7 +37,7 @@
 
 ;; Don't reorder sockets. Particularly handy for custom layouts. Note that even when staggered in this mode sockets
 ;; should be ordered left to right (no consideration for "rows")
-(def sort? false)
+(def sort? true)
 
 
 ;; === PARAMS END ===
