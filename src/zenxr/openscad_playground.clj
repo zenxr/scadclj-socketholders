@@ -8,16 +8,23 @@
 ;; === PARAMS START ===
 ;; Socket size to actual diameters, include ~1mm for tolerances
 (def sockets
-  [{:name "19" :diameter 27}
-   {:name "17" :diameter 25.1}
+  [{:name "24" :diameter 33}
+   {:name "22" :diameter 31}
+   {:name "19" :diameter 27}
+   {:name "18" :diameter 27}
+   {:name "17" :diameter 25}
    {:name "16" :diameter 23}
    {:name "15" :diameter 23}
-   {:name "14" :diameter 23}])
+   {:name "14" :diameter 23}
+   {:name "13" :diameter 23}
+   {:name "12" :diameter 23}
+   {:name "11" :diameter 23}
+   {:name "10" :diameter 23}])
 
 
 ;; parameters for socket and tray dimenions
 (def socket-padding 3)
-(def tray-height 35)
+(def tray-height 23)
 (def resolution 60)
 
 
@@ -25,7 +32,7 @@
 (def holder-cube-width 12.5)
 (def holder-cube-length 12.5)
 (def holder-cube-height 14)
-(def holder-cyl-height 23)
+(def holder-cyl-height 8.8)
 (def holder-cyl-diameter 6)
 
 
