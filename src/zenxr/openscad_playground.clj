@@ -95,16 +95,23 @@
 
 (defn assoc-cavity
   []
-  (map (fn [m] (assoc m :cavity (m/with-fn resolution (m/cylinder (/ (:diameter m) 2) socket-height)))) assoc-placement))
+  (map (fn [m]
+         (->>
+           (m/cylinder (/ (:diameter m) 2) socket-height)
+           (m/with-fn resolution)
+           (assoc m :cavity)))
+       assoc-placement))
 
 
 (defn socket-holder
   []
   (m/union (->> (m/cube holder-cube-width holder-cube-length holder-cube-height)
                 (m/translate [0 0 (/ holder-cube-height 2)]))
-           (->> (if (zero? holder-cyl-diameter) nil (->> (m/cylinder (/ holder-cyl-diameter 2) holder-cyl-height)
-                                                         (m/translate [0 0 (+ holder-cube-height (/ holder-cyl-height 2))])
-                                                         (m/with-fn resolution))))))
+           (->> (if (zero? holder-cyl-diameter)
+                  nil
+                  (->> (m/cylinder (/ holder-cyl-diameter 2) holder-cyl-height)
+                       (m/translate [0 0 (+ holder-cube-height (/ holder-cyl-height 2))])
+                       (m/with-fn resolution))))))
 
 
 (defn socket-filet
@@ -127,6 +134,8 @@
       (m/union
         (m/difference
           ;; 1: the box itself
+          ;; todo: this could be a lot cleaner and currently
+          ;; todo: ... has an extra minkowski after chopping tray height
           (m/difference
             (m/minkowski
               (m/intersection
@@ -140,14 +149,24 @@
               (m/sphere 2))
             (m/translate [0 0 -50] (m/cube 600 600 100)))
           ;; 2: with the socket holders removed
-          (map (fn [m] (m/translate [0 0 (+ 1.8 (/ socket-padding 2))] (m/translate (:placement m) (:cavity m)))) skts)
-          ;; 3: and filets cut around holders
-          (map (fn [m] (m/translate [0 0 (- tray-height (/ socket-padding 2) -0.1)] (m/translate (concat (take 2 (:placement m)) [0]) (socket-filet (:diameter m))))) skts))
+          (map (fn [m]
+                 (->>
+                   (:cavity m)
+                   (m/translate (mapv + (:placement m) [0 0 (+ 1.8 (/ socket-padding 2))])))) skts)
+          ;; 3: and filets cut around holder top holes
+          (map (fn [m]
+                 (->>
+                   (socket-filet (:diameter m))
+                   (m/translate
+                     (let [[x y] (:placement m)]
+                       [x y (- tray-height (/ socket-padding 2) -0.1)])))) skts))
         ;; 4: and socket holders added into the cavities
         (map (fn [m]
-               (m/translate
-                 [0 0 (+ (/ socket-height -2) 1.8 -0.1)]
-                 (m/translate (:placement m) (socket-holder))))
+               (->>
+                 (socket-holder)
+                 (m/translate (:placement m))
+                 (m/translate
+                   [0 0 (+ (/ socket-height -2) 1.8 -0.1)])))
              skts)))))
 
 
