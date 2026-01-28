@@ -8,25 +8,18 @@
 ;; === PARAMS START ===
 ;; Socket size to actual diameters, include ~1mm for tolerances
 (def sockets
-  [{:name "13s" :diameter 18.9}
-   {:name "5t", :diameter 12.9}
-   {:name "12s" :diameter 17.93}
-   {:name "5.5t", :diameter 13}
-   {:name "11s" :diameter 16.95}
-   {:name "6t", :diameter 13}
-   {:name "10s" :diameter 15}
-   {:name "7t", :diameter 13}
-   {:name "9s" :diameter 13.95}
-   {:name "8t", :diameter 13}
-   {:name "8s" :diameter 13}
-   {:name "9t", :diameter 14.2}
-   {:name "7s" :diameter 13}
-   {:name "10t", :diameter 14.95}
-   {:name "6s" :diameter 13}
-   {:name "11t", :diameter 17}
-   {:name "5.5s" :diameter 13}
-   {:name "12t", :diameter 17.9}
-   {:name "5s" :diameter 13}])
+  [{:name "5/8t" :diameter 23}
+   {:name "5/16s", :diameter 17.9}
+   {:name "9/16t" :diameter 20.9}
+   {:name "3/8s", :diameter 17.9}
+   {:name "1/2t" :diameter 18.9}
+   {:name "7/16s", :diameter 17.9}
+   {:name "7/16t" :diameter 17.9}
+   {:name "1/2s", :diameter 18.9}
+   {:name "3/8t" :diameter 17.9}
+   {:name "9/16s", :diameter 20.9}
+   {:name "5/16t" :diameter 17.9}
+   {:name "5/8s", :diameter 23}])
 
 
 ;; parameters for socket and tray dimenions
