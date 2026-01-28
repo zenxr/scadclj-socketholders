@@ -102,8 +102,9 @@
   []
   (m/union (->> (m/cube holder-cube-width holder-cube-length holder-cube-height)
                 (m/translate [0 0 (/ holder-cube-height 2)]))
-           (->> (m/with-fn resolution (m/cylinder (/ holder-cyl-diameter 2) holder-cyl-height))
-                (m/translate [0 0 (+ holder-cube-height (/ holder-cyl-height))]))))
+           (->> (if (zero? holder-cyl-diameter) nil (->> (m/cylinder (/ holder-cyl-diameter 2) holder-cyl-height)
+                                                         (m/translate [0 0 (+ holder-cube-height (/ holder-cyl-height 2))])
+                                                         (m/with-fn resolution))))))
 
 
 (defn socket-filet
@@ -137,7 +138,7 @@
                                    (map (fn [m] (m/translate (:placement m) (:cavity m))) skts)) (m/cube 2 2 2))
                                (m/sphere 2))))
               (m/sphere 2))
-            (m/translate [0 0 -50] (m/cube 400 400 100)))
+            (m/translate [0 0 -50] (m/cube 600 600 100)))
           ;; 2: with the socket holders removed
           (map (fn [m] (m/translate [0 0 (+ 1.8 (/ socket-padding 2))] (m/translate (:placement m) (:cavity m)))) skts)
           ;; 3: and filets cut around holders
@@ -145,7 +146,7 @@
         ;; 4: and socket holders added into the cavities
         (map (fn [m]
                (m/translate
-                 [0 0 (+ (/ socket-height -2) (+ 1.8 -0.1))]
+                 [0 0 (+ (/ socket-height -2) 1.8 -0.1)]
                  (m/translate (:placement m) (socket-holder))))
              skts)))))
 
