@@ -8,11 +8,11 @@
 ;; === PARAMS START ===
 ;; Socket size to actual diameters, include ~1mm for tolerances
 (def sockets
-  [{:name "3/4t" :diameter 27}
-   {:name "11/16t" :diameter 25}
-   {:name "5/8t" :diameter 23}
-   {:name "9/16t" :diameter 23.1}
-   {:name "1/2t" :diameter 23}])
+  [{:name "19" :diameter 27}
+   {:name "17" :diameter 25.1}
+   {:name "16" :diameter 23}
+   {:name "15" :diameter 23}
+   {:name "14" :diameter 23}])
 
 
 ;; parameters for socket and tray dimenions
