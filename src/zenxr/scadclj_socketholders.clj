@@ -1,4 +1,4 @@
-(ns zenxr.openscad-playground
+(ns zenxr.scadclj-socketholders
   (:require
     [clojure.java.io :as io]
     [scad-clj.model :as m]
@@ -174,11 +174,10 @@
              skts)))))
 
 
-(defn write-scad!
+;; I use nvim, conjure, and nREPL. During dev, handy to mark func
+;; and evaluate via mark (default '<localleader>em[yourmark]'
+(defn -main
   [& _]
   (let [out (io/file "out.scad")]
     (spit out (s/write-scad model))
     (println "Wrote" (.getPath out))))
-
-
-(write-scad!)
