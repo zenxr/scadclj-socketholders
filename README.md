@@ -2,6 +2,8 @@
 
 Toying with clj-scad by generating some socket holders for the ratchets in my toolbox.
 
+![Example models](resources/docs/examples.png)
+
 ## Dependencies
 
 - Clojure [install instructions](https://clojure.org/guides/install_clojure)
@@ -17,3 +19,5 @@ Edit the model with your parameters, following documentation in code comments.
 This will generate `out.scad` in CWD.
 
     $ clojure -X:run
+
+That said, I really only use this via REPL + editor integration.
